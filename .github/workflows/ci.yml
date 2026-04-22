@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential
+
+      - name: Build userspace tools
+        run: make ctl btrfs_ctl xfs_ctl
+
+      - name: Check shell syntax
+        run: bash -n test_ext4_timestomp.sh test_btrfs_timestomp.sh test_xfs_timestomp.sh

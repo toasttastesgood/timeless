@@ -1,0 +1,16 @@
+GPL-2.0-only
+
+This project is licensed under the GNU General Public License version 2 only.
+
+The kernel module sources include SPDX-License-Identifier: GPL-2.0-only
+headers and MODULE_LICENSE("GPL") declarations where required by the Linux
+kernel module loader.
+
+You should distribute this project under the terms of GPL-2.0-only. The full
+license text is available from the Free Software Foundation and is commonly
+installed on Linux systems as:
+
+  /usr/share/common-licenses/GPL-2
+
+If your distribution does not provide that file, use the canonical GPL-2.0
+license text published by the GNU Project.
