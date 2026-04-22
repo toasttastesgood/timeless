@@ -15,7 +15,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y build-essential
 
       - name: Build userspace tools
-        run: make ctl btrfs_ctl xfs_ctl
+        run: make ext4_ctl btrfs_ctl xfs_ctl
 
       - name: Check shell syntax
         run: bash -n test_ext4_timestomp.sh test_btrfs_timestomp.sh test_xfs_timestomp.sh

@@ -3,7 +3,7 @@
 # Usage:
 #   make            — build kernel modules + userspace clients
 #   make modules    — build kernel module only
-#   make ctl        — build ext4 userspace client only
+#   make ext4_ctl   — build ext4 userspace client only
 #   make btrfs_ctl  — build btrfs userspace client only
 #   make xfs_ctl    — build xfs userspace client only
 #   make clean      — remove build artifacts
@@ -134,9 +134,9 @@ obj-m := ext4_timestomp.o btrfs_timestomp.o xfs_timestomp.o
 
 ccflags-y := -Os $(OFFSET_FLAGS)
 
-.PHONY: all modules ctl btrfs_ctl xfs_ctl clean load unload btrfs_load btrfs_unload xfs_load xfs_unload
+.PHONY: all modules ext4_ctl btrfs_ctl xfs_ctl clean load unload btrfs_load btrfs_unload xfs_load xfs_unload
 
-all: modules ctl btrfs_ctl xfs_ctl
+all: modules ext4_ctl btrfs_ctl xfs_ctl
 
 modules:
 	$(MAKE) -C $(KDIR) M=$(PWD) \
@@ -146,7 +146,7 @@ modules:
 # --------------------------------------------------------------------------
 # Userspace control tool
 # --------------------------------------------------------------------------
-ctl: ext4ts_ctl
+ext4_ctl: ext4ts_ctl
 
 ext4ts_ctl: ext4ts_ctl.c ext4ts.h
 	$(CC) $(CFLAGS) -O2 -Wall -Wextra -o $@ $<

@@ -7,7 +7,7 @@ README and userspace clients are updated at the same time.
 Before submitting changes, run:
 
 ```bash
-make ctl btrfs_ctl xfs_ctl
+make ext4_ctl btrfs_ctl xfs_ctl
 bash -n test_ext4_timestomp.sh test_btrfs_timestomp.sh test_xfs_timestomp.sh
 ```
 

@@ -62,7 +62,7 @@ Useful targets:
 
 ```bash
 make modules
-make ctl
+make ext4_ctl
 make btrfs_ctl
 make xfs_ctl
 make clean
@@ -215,7 +215,7 @@ sudo ./test_ext4_timestomp.sh --skip-load
 The included GitHub Actions workflow performs source-level checks that do not
 require loading kernel modules:
 
-- Build userspace tools with `make ctl btrfs_ctl xfs_ctl`.
+- Build userspace tools with `make ext4_ctl btrfs_ctl xfs_ctl`.
 - Check shell syntax for the integration test scripts.
 
 Full module builds and integration tests are kernel- and host-dependent and
